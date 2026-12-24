@@ -383,7 +383,7 @@ window.STUDY_NOTES = [
             caption: "Kiến thức cốt lõi Chương 4 xuất hiện trong Đề tổng hợp cuối kỳ",
             headers: ["Chủ đề Chương 4", "Từ khóa & Đáp án chuẩn theo Giáo trình"],
             rows: [
-              ["Kế hoạch an toàn (Security Plan)", "Tài liệu văn bản đảm bảo tính 'Toàn vẹn' của hoạt động và tính 'Bí mật' của tài sản quan trọng. Các framework cung cấp các 'mô hình chuẩn'. Bước Đánh giá công nghệ nhằm chủ động 'giảm thiểu rủi ro'. Thành phần chuẩn ghi là 'Hỗ trợ và vận hành dữ liệu' (bẫy sai: 'Hỗ trợ và vận hành')."],
+              ["Kế hoạch an toàn (Security Plan)", "Tài liệu văn bản đảm bảo tính 'Toàn vẹn' của hoạt động và tính 'Bảo mật' của tài sản quan trọng (nguyên văn Slide C4 tr.4 & Giáo trình tr.102). Các framework cung cấp các 'mô hình chuẩn'. Bước Đánh giá công nghệ nhằm chủ động 'giảm thiểu rủi ro'. Thành phần chuẩn ghi là 'Hỗ trợ và vận hành dữ liệu' (bẫy sai: 'Hỗ trợ và vận hành')."],
               ["Best practices phòng thủ mạng", "Gồm: Tường lửa, Mã hóa, Bảo mật ứng dụng, Sao lưu hệ thống, Bảo mật vật lý, Gia cố HĐH, Cập nhật bản vá, Xây dựng KẾ HOẠCH bảo mật hệ thống (bẫy sai: 'Xây dựng chiến lược bảo mật hệ thống')."],
               ["Quản lý bản vá (Patch Management)", "Khắc phục lỗ hổng trong thành phần 'phần mềm' và còn dùng để 'cải tiến tính năng'. Thử nghiệm bản vá trên hệ thống mẫu/phạm vi hẹp thuộc giai đoạn 'Testing'."],
               ["Sao lưu dữ liệu (Backup)", "Là phương pháp 'chủ động', cần thực hiện 'định kỳ, tự động'. Loại sao lưu NHANH nhưng khôi phục CHẬM là 'Incremental' (sao lưu tăng dần)."],

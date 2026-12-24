@@ -12821,9 +12821,9 @@ window.QUESTION_BANK = [
       }
     ],
     "answers": [
-      1
+      0
     ],
-    "explanation": "Theo định nghĩa trong slide Chương 4 về Kế hoạch an toàn (Security Plan).",
+    "explanation": "Nguyên văn Slide Chương 4 (trang 4) và Giáo trình Bài giảng ATM 2025 (mục 4.1.1, trang 102): \"Kế hoạch này nhằm đảm bảo tính toàn vẹn của hoạt động và tính bảo mật của các tài sản quan trọng của tổ chức.\" (Lưu ý: file Wayground/Quizizz gốc từng tích nhầm sang Toàn vẹn / bí mật).",
     "status": "verified",
     "type": "single",
     "materials": [

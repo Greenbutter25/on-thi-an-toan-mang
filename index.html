@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#081b22" />
+    <meta name="description" content="Hệ thống ôn thi trắc nghiệm An toàn mạng — Sổ tay Nội dung cần nhớ Chương 1–4, luyện theo phần, đề tổng hợp cuối kỳ ATM_Final, đảo đáp án và ôn câu sai." />
+    <title>NetShield — Ôn thi Trắc nghiệm An toàn mạng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <button class="brand" data-route="dashboard" aria-label="Về trang tổng quan">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><b>NETSHIELD</b><small>ÔN THI AN TOÀN MẠNG</small></span>
+        </button>
+
+        <nav class="main-nav">
+          <button class="nav-item is-active" data-route="dashboard">
+            <span class="nav-icon">⌂</span><span>Tổng quan</span>
+          </button>
+          <button class="nav-item" data-route="notes">
+            <span class="nav-icon">✦</span><span>Nội dung cần nhớ</span>
+          </button>
+          <button class="nav-item" data-route="bank">
+            <span class="nav-icon">▤</span><span id="sidebarBankLabel">Ngân hàng câu hỏi</span>
+          </button>
+          <button class="nav-item" data-route="progress">
+            <span class="nav-icon">★</span><span>Câu sai &amp; Tiến độ</span>
+            <em class="nav-pill" id="sidebarWrongBadge" hidden>0</em>
+          </button>
+        </nav>
+
+        <div class="sidebar-section">
+          <p class="eyebrow">CHƯƠNG &amp; ĐỀ TỔNG HỢP</p>
+          <div id="sidebarChaptersList"></div>
+        </div>
+
+        <div class="sidebar-card">
+          <span class="pulse-dot"></span>
+          <strong>Lưu tiến độ tự động</strong>
+          <p>Đồng bộ từ Google Doc · hỗ trợ phím tắt <code>1-5</code>, <code>Enter</code>, <code>←/→</code>, <code>S</code>.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-brand" data-route="dashboard">
+            <span class="brand-mark"><i></i><i></i><i></i></span>NETSHIELD
+          </button>
+          <div class="topbar-context">
+            <span class="status-light"></span>
+            <span id="topbarLabel">HỆ THỐNG ÔN THI AN TOÀN MẠNG</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button compact-btn" id="quickSetupTop" type="button">+ Tạo đề nhanh</button>
+            <button class="icon-button" id="exportButton" title="Xuất sao lưu tiến độ & ghi chú" aria-label="Xuất tiến độ">⇩</button>
+            <button class="avatar" data-route="progress" title="Xem tiến độ & câu hay sai" aria-label="Hồ sơ học tập">ATM</button>
+          </div>
+        </header>
+
+        <div id="view" class="view" aria-live="polite"></div>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Điều hướng di động">
+        <button class="is-active" data-route="dashboard"><span>⌂</span>Tổng quan</button>
+        <button data-route="notes"><span>✦</span>Cần nhớ</button>
+        <button data-route="bank"><span>▤</span>Ngân hàng</button>
+        <button data-route="progress"><span>★</span>Câu sai</button>
+      </nav>
+    </div>
+
+    <!-- Thiết lập phiên học / thi thử -->
+    <dialog id="setupDialog" class="setup-dialog">
+      <form method="dialog" id="setupForm">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">THIẾT LẬP PHIÊN ÔN THI</p>
+            <h2>Tạo lượt luyện tập hoặc thi thử</h2>
+          </div>
+          <button class="icon-button close-dialog" type="button" data-close-dialog="setupDialog" aria-label="Đóng">×</button>
+        </div>
+
+        <fieldset>
+          <legend>1. Chế độ làm bài</legend>
+          <div class="mode-picker">
+            <label>
+              <input type="radio" name="mode" value="learn" checked />
+              <span><b>Học từng câu</b><small>Chấm ngay và hiện lời giải chi tiết sau mỗi câu</small></span>
+            </label>
+            <label>
+              <input type="radio" name="mode" value="timed" />
+              <span><b>Luyện bấm giờ</b><small>Chấm ngay từng câu kèm đồng hồ đếm ngược</small></span>
+            </label>
+            <label>
+              <input type="radio" name="mode" value="exam" />
+              <span><b>Thi thử</b><small>Làm như thi thật, chỉ hiện điểm và đáp án khi nộp bài</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Nguồn câu hỏi</legend>
+          <div class="pool-picker">
+            <label><input type="radio" name="poolType" value="all" checked /><span>Tất cả câu theo phần chọn</span></label>
+            <label><input type="radio" name="poolType" value="unseen" /><span>Chỉ câu chưa làm</span></label>
+            <label><input type="radio" name="poolType" value="wrong" /><span>Chỉ câu đang sai</span></label>
+            <label><input type="radio" name="poolType" value="marked" /><span>Chỉ câu đánh dấu ★</span></label>
+            <label><input type="radio" name="poolType" value="multi" /><span>Câu chọn nhiều đáp án</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <div class="legend-row">
+            <legend>3. Phạm vi Chương &amp; Phần nhỏ</legend>
+            <div class="mini-actions" id="setupQuickSelectBar"></div>
+          </div>
+          <div class="parts-selector" id="setupPartsContainer"></div>
+        </fieldset>
+
+        <div class="field-grid">
+          <label>
+            Số lượng câu (tối đa <span id="matchingPoolCount">0</span> câu khớp)
+            <div class="input-with-toggle">
+              <input type="number" name="count" id="setupCountInput" min="1" max="1000" value="30" />
+              <label class="inline-check"><input type="checkbox" name="takeAll" id="setupTakeAll" /> Lấy hết</label>
+            </div>
+          </label>
+          <label>
+            Thời gian đếm ngược (phút)
+            <input type="number" name="minutes" id="setupMinutesInput" min="1" max="240" value="35" />
+          </label>
+        </div>
+
+        <div class="switches-grid">
+          <label class="switch-row">
+            <span>
+              <b>Đảo thứ tự câu hỏi</b>
+              <small>Trộn ngẫu nhiên câu hỏi trong phạm vi đã chọn</small>
+            </span>
+            <input type="checkbox" name="shuffleQuestions" checked />
+          </label>
+          <label class="switch-row">
+            <span>
+              <b>Đảo vị trí đáp án A/B/C/D</b>
+              <small>Chống học vẹt vị trí đáp án khi ôn và thi thử</small>
+            </span>
+            <input type="checkbox" name="shuffleOptions" checked />
+          </label>
+        </div>
+
+        <p class="form-message" id="setupMessage"></p>
+        <button class="primary-button full" type="submit">Bắt đầu làm bài <span>→</span></button>
+      </form>
+    </dialog>
+
+    <!-- Chỉnh sửa đáp án / ghi chú cá nhân cho từng câu -->
+    <dialog id="answerEditorDialog" class="setup-dialog answer-editor-dialog">
+      <form method="dialog" id="answerEditorForm">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">GHI CHÚ &amp; TÙY CHỈNH CỤC BỘ</p>
+            <h2>Sửa đáp án hoặc thêm mẹo nhớ riêng</h2>
+          </div>
+          <button class="icon-button close-dialog" type="button" data-close-dialog="answerEditorDialog" aria-label="Đóng">×</button>
+        </div>
+        <div class="editor-question">
+          <strong id="answerEditorQuestionId"></strong>
+          <p id="answerEditorQuestionText"></p>
+        </div>
+        <fieldset>
+          <legend>Đáp án đúng (theo thứ tự gốc trong tài liệu)</legend>
+          <p class="field-help">Có thể tích nhiều phương án nếu là câu chọn nhiều đáp án.</p>
+          <div class="answer-editor-options" id="answerEditorOptions"></div>
+        </fieldset>
+        <label class="editor-note-label" for="answerEditorNote">Mẹo nhớ / Ghi chú cá nhân</label>
+        <textarea id="answerEditorNote" name="note" rows="5" maxlength="4000" placeholder="Ví dụ: Mẹo nhớ nhanh — Onion đi từ Physical -> Monitoring -> Patching..."></textarea>
+        <p class="form-message" id="answerEditorMessage"></p>
+        <div class="editor-actions">
+          <button class="ghost-button editor-reset" type="button" id="resetAnswerOverride">Khôi phục gốc Google Doc</button>
+          <div>
+            <button class="ghost-button" type="button" data-close-dialog="answerEditorDialog">Hủy</button>
+            <button class="primary-button" type="submit">Lưu lại <span>✓</span></button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Xem nhanh lý thuyết -->
+    <dialog id="quickNotesDialog" class="setup-dialog quick-notes-dialog">
+      <div class="quick-notes-inner">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow" id="quickNotesEyebrow">NỘI DUNG CẦN NHỚ</p>
+            <h2 id="quickNotesTitle">Tóm tắt kiến thức</h2>
+          </div>
+          <button class="icon-button close-dialog" type="button" data-close-dialog="quickNotesDialog" aria-label="Đóng">×</button>
+        </div>
+        <div id="quickNotesBody" class="quick-notes-body"></div>
+      </div>
+    </dialog>
+
+    <script src="data/questions.js"></script>
+    <script src="data/study-notes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

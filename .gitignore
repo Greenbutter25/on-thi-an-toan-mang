@@ -1,0 +1,12 @@
+.server.pid
+.vercel/
+MỞ-WEB.bat
+start-web.ps1
+serve.mjs
+tools/
+data/gdoc-source.md
+data/audit-status.js
+data/verified.js
+data/AUDIT_REPORT.md
+data/content/
+assets/materials/*Wayground.pdf
